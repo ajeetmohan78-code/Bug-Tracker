@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bug Tracker for Development Teams</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">BT</div>
+          <div>
+            <p class="eyebrow">Development Teams</p>
+            <h1>Bug Tracker</h1>
+          </div>
+        </div>
+        <nav class="nav-tabs" aria-label="Primary">
+          <button class="nav-tab active" data-view="bugs" type="button">Bugs</button>
+          <button class="nav-tab" data-view="analytics" type="button">Analytics</button>
+        </nav>
+        <div class="sidebar-summary">
+          <span class="summary-label">Open Work</span>
+          <strong id="openWorkCount">0</strong>
+          <span>bugs not yet live</span>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <section class="toolbar">
+          <div>
+            <p class="eyebrow">Persistent database-backed app</p>
+            <h2 id="pageTitle">Bug Intake and Triage</h2>
+          </div>
+          <button class="primary-action" id="refreshButton" type="button">Refresh</button>
+        </section>
+
+        <section class="view active" id="bugsView">
+          <section class="panel intake-panel" aria-labelledby="logBugTitle">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Log Bug</p>
+                <h3 id="logBugTitle">New bug details</h3>
+              </div>
+              <span class="status-pill">Required fields</span>
+            </div>
+
+            <form id="bugForm" class="bug-form">
+              <label>
+                <span>Bug Title</span>
+                <input name="title" type="text" placeholder="Payment page throws 500 on retry" required>
+              </label>
+
+              <label>
+                <span>Severity</span>
+                <select name="severity" required></select>
+              </label>
+
+              <label>
+                <span>Bug Progress</span>
+                <select name="progress" required></select>
+              </label>
+
+              <label>
+                <span>Reporter Name</span>
+                <input name="reporterName" type="text" placeholder="Priya Shah" required>
+              </label>
+
+              <label>
+                <span>Estimated Fix Time in Hours</span>
+                <input name="estimatedFixHours" type="number" min="0" step="0.25" placeholder="4" required>
+              </label>
+
+              <label>
+                <span>Date Reported</span>
+                <input name="dateReported" type="date" required>
+              </label>
+
+              <button class="submit-button" type="submit">Log Bug</button>
+              <p class="form-message" id="formMessage" role="status"></p>
+            </form>
+          </section>
+
+          <section class="panel filters-panel" aria-labelledby="filtersTitle">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Bug List</p>
+                <h3 id="filtersTitle">Filters</h3>
+              </div>
+              <button class="ghost-button" id="clearFiltersButton" type="button">Clear</button>
+            </div>
+
+            <div class="filters-grid">
+              <fieldset>
+                <legend>Bug Progress</legend>
+                <div class="chip-list" id="progressFilters"></div>
+              </fieldset>
+
+              <fieldset>
+                <legend>Severity</legend>
+                <div class="chip-list" id="severityFilters"></div>
+              </fieldset>
+
+              <label>
+                <span>Date Reported</span>
+                <select id="dateFilter">
+                  <option value="all">All time</option>
+                  <option value="week">This Week</option>
+                  <option value="2weeks">Last 2 Weeks</option>
+                  <option value="month">This Month</option>
+                </select>
+              </label>
+
+              <label>
+                <span>Reporter Name</span>
+                <select id="reporterFilter">
+                  <option value="all">All reporters</option>
+                </select>
+              </label>
+            </div>
+          </section>
+
+          <section class="panel list-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Results</p>
+                <h3><span id="bugCount">0</span> bugs</h3>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Bug Title</th>
+                    <th>Severity</th>
+                    <th>Bug Progress</th>
+                    <th>Reporter</th>
+                    <th>Fix Hours</th>
+                    <th>Date Reported</th>
+                  </tr>
+                </thead>
+                <tbody id="bugTableBody"></tbody>
+              </table>
+              <div class="empty-state hidden" id="emptyState">No bugs match the selected filters.</div>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" id="analyticsView">
+          <section class="metrics-strip">
+            <div class="metric">
+              <span>Total Bugs</span>
+              <strong id="totalBugsMetric">0</strong>
+            </div>
+            <div class="metric">
+              <span>Critical or High</span>
+              <strong id="urgentBugsMetric">0</strong>
+            </div>
+            <div class="metric">
+              <span>Avg Dev to Live</span>
+              <strong id="avgDevToLiveMetric">--</strong>
+            </div>
+          </section>
+
+          <section class="analytics-grid">
+            <article class="panel chart-panel">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Pie Chart</p>
+                  <h3>Bug Progress Distribution</h3>
+                </div>
+              </div>
+              <div id="pieChart" class="chart-box"></div>
+            </article>
+
+            <article class="panel chart-panel wide">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Stacked Bar Chart</p>
+                  <h3>Weekly Bug Count by Severity</h3>
+                </div>
+              </div>
+              <div id="stackedBarChart" class="chart-box"></div>
+            </article>
+
+            <article class="panel chart-panel wide">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Funnel Chart</p>
+                  <h3>Bug Count at Each Progress Stage</h3>
+                </div>
+              </div>
+              <div id="funnelChart" class="chart-box funnel-box"></div>
+            </article>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: dev-team-bug-tracker
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: PGSSLMODE
+        value: require
+      - key: HOST
+        value: 0.0.0.0

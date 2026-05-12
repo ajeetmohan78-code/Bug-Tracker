@@ -1,0 +1,24 @@
+{
+  "name": "dev-team-bug-tracker",
+  "version": "1.0.0",
+  "description": "A persistent bug tracking web app for development teams.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "bug-tracker",
+    "development-teams",
+    "sqlite",
+    "node"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "pg": "^8.11.5"
+  },
+  "engines": {
+    "node": ">=16"
+  }
+}
